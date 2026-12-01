@@ -31,14 +31,14 @@ Parallels VM on a Mac (x64 emulation), and the Spout output has never run.
 
 ## Download
 
-**[v0.1.3](https://github.com/stoatworks-labs/oxbow/releases/tag/v0.1.3)** — prebuilt for macOS and Windows. Pick your platform:
+**[v0.1.4](https://github.com/stoatworks-labs/oxbow/releases/tag/v0.1.4)** — prebuilt for macOS and Windows. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .zip archive | [`oxbow-0.1.3-macos-universal.zip`](https://github.com/stoatworks-labs/oxbow/releases/download/v0.1.3/oxbow-0.1.3-macos-universal.zip) | 274 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`oxbow-0.1.4-macos-universal.zip`](https://github.com/stoatworks-labs/oxbow/releases/download/v0.1.4/oxbow-0.1.4-macos-universal.zip) | 272 KB |
 
 </details>
 
@@ -47,7 +47,7 @@ Parallels VM on a Mac (x64 emulation), and the Spout output has never run.
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .zip archive | [`oxbow-0.1.3-windows-x86_64.zip`](https://github.com/stoatworks-labs/oxbow/releases/download/v0.1.3/oxbow-0.1.3-windows-x86_64.zip) | 191 KB |
+| x64 · .zip archive | [`oxbow-0.1.4-windows-x86_64.zip`](https://github.com/stoatworks-labs/oxbow/releases/download/v0.1.4/oxbow-0.1.4-windows-x86_64.zip) | 193 KB |
 
 </details>
 
