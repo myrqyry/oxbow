@@ -29,6 +29,8 @@ struct FfglParam {
   /// does not gate on the type turns every slider into a one-item dropdown.
   std::vector<std::string> elements;
   std::vector<float> elementValues;
+  uint32_t bufferUsage = 0;
+  uint32_t bufferSize = 0;
 };
 
 struct FfglInfo {
@@ -98,6 +100,7 @@ class FfglInstance {
   FfglInstance& operator=(const FfglInstance&) = delete;
 
   bool setParamFloat(uint32_t index, float value);
+  bool setParamElement(uint32_t index, uint32_t element, float value);
   bool setParamText(uint32_t index, const std::string& value);
   bool setTime(double seconds);
 

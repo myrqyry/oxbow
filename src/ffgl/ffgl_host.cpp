@@ -211,6 +211,13 @@ bool FfglLibrary::probe(std::string& error) {
     // every parameter** — the SDK keeps the current value as element 0 — so
     // asking every parameter would make each one look like a one-entry
     // dropdown.
+    if (param.type == FF_TYPE_BUFFER) {
+      param.bufferUsage = call(FF_GET_PARAMETER_USAGE, uintMixed(i), nullptr).UIntValue;
+      const uint32_t count =
+          call(FF_GET_NUM_PARAMETER_ELEMENTS, uintMixed(i), nullptr).UIntValue;
+      // Bound the amount of per-frame guest ABI work; reject invalid counts.
+      if (count <= 4096) param.bufferSize = count;
+    }
     if (param.type == FF_TYPE_OPTION) {
       const uint32_t elements =
           call(FF_GET_NUM_PARAMETER_ELEMENTS, uintMixed(i), nullptr).UIntValue;
@@ -262,6 +269,16 @@ bool FfglInstance::setParamFloat(uint32_t index, float value) {
   set.NewParameterValue = floatToMixed(value);
   return reinterpret_cast<PlugMainFn>(library_->plugMain_)(
              FF_SET_PARAMETER, pointerMixed(&set), instanceId_)
+             .UIntValue == FF_SUCCESS;
+}
+
+bool FfglInstance::setParamElement(uint32_t index, uint32_t element, float value) {
+  SetParameterElementValueStruct set = {};
+  set.ParameterNumber = index;
+  set.ElementNumber = element;
+  set.NewParameterValue = floatToMixed(value);
+  return reinterpret_cast<PlugMainFn>(library_->plugMain_)(
+             FF_SET_PARAMETER_ELEMENT_VALUE, pointerMixed(&set), instanceId_)
              .UIntValue == FF_SUCCESS;
 }
 
