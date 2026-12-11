@@ -207,10 +207,22 @@ bool FfglLibrary::probe(std::string& error) {
       }
     }
 
-    // Gate on FF_TYPE_OPTION. FF_GET_NUM_PARAMETER_ELEMENTS answers **1 for
-    // every parameter** — the SDK keeps the current value as element 0 — so
-    // asking every parameter would make each one look like a one-entry
-    // dropdown.
+    if (param.type == FF_TYPE_BUFFER) {
+      const uint32_t usage =
+          call(FF_GET_PARAMETER_USAGE, uintMixed(i), nullptr).UIntValue;
+      const uint32_t count =
+          call(FF_GET_NUM_PARAMETER_ELEMENTS, uintMixed(i), nullptr).UIntValue;
+      // This query returns a usage, not an FFResult: FFT is 1, not FF_SUCCESS.
+      // Only expose a supported usage together with a nonempty bounded size.
+      // Invalid metadata leaves the parameter visible but its buffer disabled.
+      if ((usage == FF_USAGE_STANDARD || usage == FF_USAGE_FFT) &&
+          count > 0 && count <= 4096) {
+        param.bufferUsage = usage;
+        param.bufferSize = count;
+      }
+    }
+    // Gate dropdown metadata on FF_TYPE_OPTION: ordinary parameters report
+    // one element too (their current value).
     if (param.type == FF_TYPE_OPTION) {
       const uint32_t elements =
           call(FF_GET_NUM_PARAMETER_ELEMENTS, uintMixed(i), nullptr).UIntValue;
@@ -262,6 +274,16 @@ bool FfglInstance::setParamFloat(uint32_t index, float value) {
   set.NewParameterValue = floatToMixed(value);
   return reinterpret_cast<PlugMainFn>(library_->plugMain_)(
              FF_SET_PARAMETER, pointerMixed(&set), instanceId_)
+             .UIntValue == FF_SUCCESS;
+}
+
+bool FfglInstance::setParamElement(uint32_t index, uint32_t element, float value) {
+  SetParameterElementValueStruct set = {};
+  set.ParameterNumber = index;
+  set.ElementNumber = element;
+  set.NewParameterValue = floatToMixed(value);
+  return reinterpret_cast<PlugMainFn>(library_->plugMain_)(
+             FF_SET_PARAMETER_ELEMENT_VALUE, pointerMixed(&set), instanceId_)
              .UIntValue == FF_SUCCESS;
 }
 
