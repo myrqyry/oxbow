@@ -29,6 +29,8 @@ struct FfglParam {
   /// does not gate on the type turns every slider into a one-item dropdown.
   std::vector<std::string> elements;
   std::vector<float> elementValues;
+  /// FF_TYPE_BUFFER only. A zero size disables the buffer; usage is then 0.
+  /// Otherwise size is 1..4096 and usage is a recognized FF_USAGE_* value.
   uint32_t bufferUsage = 0;
   uint32_t bufferSize = 0;
 };

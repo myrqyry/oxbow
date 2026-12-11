@@ -56,3 +56,25 @@ elseif(WIN32)
   # Sources are UTF-8; MSVC guesses the local codepage without this.
   target_compile_options(oxbow PRIVATE /utf-8)
 endif()
+
+# Metadata and element-write ABI regression, independent of video/GL rendering.
+include(CTest)
+if(BUILD_TESTING)
+  add_library(ffgl_buffer_fixture SHARED tests/ffgl_buffer_fixture.cpp)
+  add_executable(ffgl_buffer_test tests/ffgl_buffer_test.cpp
+    src/ffgl/ffgl_host.cpp src/core/dylib.cpp)
+  foreach(target ffgl_buffer_fixture ffgl_buffer_test)
+    target_include_directories(${target} PRIVATE src
+      third_party/ffgl/source/lib
+      third_party/ffgl/deps/glew-2.1.0/include)
+    if(WIN32)
+      target_compile_definitions(${target} PRIVATE GLEW_STATIC NOMINMAX)
+      target_compile_options(${target} PRIVATE /utf-8)
+    elseif(APPLE)
+      target_compile_definitions(${target} PRIVATE GL_SILENCE_DEPRECATION)
+    endif()
+  endforeach()
+  target_link_libraries(ffgl_buffer_test PRIVATE ${CMAKE_DL_LIBS})
+  add_test(NAME ffgl_buffer_metadata COMMAND ffgl_buffer_test
+    $<TARGET_FILE:ffgl_buffer_fixture>)
+endif()
